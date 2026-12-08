@@ -98,10 +98,10 @@ export function buildSeed() {
   const nid = (p) => `${p}-${++seq}`;
 
   const users = [
-    { id: COORD, name: 'M. Garcia', email: `m.garcia@${DOMAIN}`, role: 'coordinator', status: 'Active', programId: null },
-    { id: HEAD, name: 'L. Tan', email: `l.tan@${DOMAIN}`, role: 'head', status: 'Active', programId: 'bsit' },
-    { id: 'u-reyes', name: 'F. Reyes', email: `f.reyes@${DOMAIN}`, role: 'faculty', status: 'Active', programId: null },
-    { id: 'u-lopez', name: 'D. Lopez', email: `d.lopez@${DOMAIN}`, role: 'faculty', status: 'Active', programId: null },
+    { id: COORD, name: 'F. Flor', email: `f.flor@${DOMAIN}`, role: 'coordinator', status: 'Active', programId: null },
+    { id: HEAD, name: 'C. Estopo', email: `c.estopo@${DOMAIN}`, role: 'head', status: 'Active', programId: 'bsit' },
+    { id: 'u-emperio', name: 'J. Emperio', email: `j.emperio@${DOMAIN}`, role: 'faculty', status: 'Active', programId: null },
+    { id: 'u-andam', name: 'K. Andam', email: `k.andam@${DOMAIN}`, role: 'faculty', status: 'Active', programId: null },
     { id: 'u-mendoza', name: 'A. Mendoza', email: `a.mendoza@${DOMAIN}`, role: 'faculty', status: 'Inactive', programId: null },
   ].map((u) => ({ ...u, password: DEMO_PASSWORD }));
   const nameOf = (id) => users.find((u) => u.id === id)?.name || 'Unknown';
@@ -151,10 +151,10 @@ export function buildSeed() {
     '1.3': { assessment: 'Partially satisfied' },
     '3.2': { assessment: 'Partially satisfied' },
     '5.2': { assessment: 'Not satisfied' },
-    '4.1': { faculty: 'u-reyes', due: '2026-09-30', nfiles: 3 },
-    '4.4': { faculty: 'u-reyes', due: '2026-09-30', nfiles: 6 },
-    '4.5': { faculty: 'u-lopez', due: '2026-09-30', nfiles: 2 },
-    '4.6': { faculty: 'u-lopez', due: '2026-10-04', nfiles: 3, assessment: 'Partially satisfied' },
+    '4.1': { faculty: 'u-emperio', due: '2026-09-30', nfiles: 3 },
+    '4.4': { faculty: 'u-emperio', due: '2026-09-30', nfiles: 6 },
+    '4.5': { faculty: 'u-andam', due: '2026-09-30', nfiles: 2 },
+    '4.6': { faculty: 'u-andam', due: '2026-10-04', nfiles: 3, assessment: 'Partially satisfied' },
   };
 
   for (const ind of indicators.filter((i) => i.programId === 'bsit')) {
@@ -163,7 +163,7 @@ export function buildSeed() {
     const base = `${no} ${slug(ind.name)}`;
 
     if (no === '4.2') {
-      const fid = 'u-reyes', due = '2026-10-15', up = at('2026-10-12', 15);
+      const fid = 'u-emperio', due = '2026-10-15', up = at('2026-10-12', 15);
       add(ind, {
         faculty: fid, due, assigned: at('2026-10-01', 9), review: 'Evidence returned',
         instructions: 'Use the latest inventory of Laboratories 1 to 3.',
@@ -180,7 +180,7 @@ export function buildSeed() {
         ],
       });
     } else if (no === '4.3') {
-      const fid = 'u-reyes', due = '2026-10-24', up = at('2026-10-19', 14);
+      const fid = 'u-emperio', due = '2026-10-24', up = at('2026-10-19', 14);
       const h = fakeHash('aircon-lab3');
       add(ind, {
         faculty: fid, due, assigned: at('2026-10-06', 9), review: 'Under review',
@@ -196,7 +196,7 @@ export function buildSeed() {
         ],
       });
     } else if (no === '4.7') {
-      const fid = 'u-reyes', due = '2026-10-24';
+      const fid = 'u-emperio', due = '2026-10-24';
       add(ind, {
         faculty: fid, due, assigned: at('2026-10-06', 9), review: 'Not reviewed',
         files: [
@@ -215,10 +215,10 @@ export function buildSeed() {
         ],
       });
     } else if (no === '4.8') {
-      const fid = 'u-reyes', due = '2026-10-20';
+      const fid = 'u-emperio', due = '2026-10-20';
       add(ind, { faculty: fid, due, assigned: at('2026-10-06', 9), history: [assignedEvent(fid, due, at('2026-10-06', 9))] });
     } else if (no === '4.9') {
-      const fid = 'u-reyes', due = '2026-10-17', up = at('2026-10-16', 15);
+      const fid = 'u-emperio', due = '2026-10-17', up = at('2026-10-16', 15);
       add(ind, {
         faculty: fid, due, assigned: at('2026-10-02', 9), review: 'Evidence accepted',
         files: [file('Technician-assignments-2026.pdf', 310, up, 'Submitted', 1, fid)],
@@ -230,14 +230,14 @@ export function buildSeed() {
         ],
       });
     } else if (no === '2.4') {
-      const fid = 'u-lopez', due = '2026-10-14', up = at('2026-10-10', 10, 20);
+      const fid = 'u-andam', due = '2026-10-14', up = at('2026-10-10', 10, 20);
       add(ind, {
         faculty: fid, due, assigned: at('2026-09-28', 9),
         files: [file('Syllabi-per-course-2026.pdf', 950, up, 'Submitted', 1, fid)],
         history: [assignedEvent(fid, due, at('2026-09-28', 9)), H(fid, 'Document', 'Not submitted', 'Submitted', up, '1 file, version 1')],
       });
     } else if (no === '2.6' || no === '6.3') {
-      const fid = no === '2.6' ? 'u-reyes' : 'u-lopez';
+      const fid = no === '2.6' ? 'u-emperio' : 'u-andam';
       const due = no === '2.6' ? '2026-10-12' : '2026-10-10';
       const up = at(shift(due, -2), 11);
       const text = no === '2.6' ? 'The signature page of the signed document is missing.' : 'Only 3 of 5 publications have proof of publication.';

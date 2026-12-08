@@ -19,10 +19,10 @@ All use the password `password123` (sample data only).
 
 | Role | Email |
 |---|---|
-| COPC Coordinator | m.garcia@msunaawan.edu.ph |
-| Program Head (BSIT) | l.tan@msunaawan.edu.ph |
-| Faculty Member | f.reyes@msunaawan.edu.ph |
-| Faculty Member | d.lopez@msunaawan.edu.ph |
+| COPC Coordinator | f.flor@msunaawan.edu.ph |
+| Program Head (BSIT) | c.estopo@msunaawan.edu.ph |
+| Faculty Member | j.emperio@msunaawan.edu.ph |
+| Faculty Member | k.andam@msunaawan.edu.ph |
 
 Check `shared/seed.js` for the exact addresses. Use "Reset sample data" in Setup to start over.
 
