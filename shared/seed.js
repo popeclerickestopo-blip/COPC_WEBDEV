@@ -6,10 +6,10 @@
 export const DEMO_START = '2026-10-21T09:00:00+08:00'; // "today" inside the demo
 export const DEMO_PASSWORD = 'password123'; // sample data only, never a real password
 const DOMAIN = 'msunaawan.edu.ph';
-const COORD = 'u-garcia';
-const HEAD = 'u-tan';
+const COORD = 'u-flor';
+const HEAD = 'u-estopo';
 const SEM = 's-2026-1';
-const FAC = ['u-reyes', 'u-lopez'];
+const FAC = ['u-emperio', 'u-andam'];
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 const AREA_NAMES = [

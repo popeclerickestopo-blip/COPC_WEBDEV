@@ -4,9 +4,9 @@ import { useAuth } from '../auth.jsx';
 import { Field } from '../ui.jsx';
 
 const DEMO = [
-  { label: 'COPC Coordinator', email: 'm.garcia@msunaawan.edu.ph' },
-  { label: 'Program Head', email: 'l.tan@msunaawan.edu.ph' },
-  { label: 'Faculty Member', email: 'f.reyes@msunaawan.edu.ph' },
+  { label: 'COPC Coordinator', email: 'f.flor@msunaawan.edu.ph' },
+  { label: 'Program Head', email: 'c.estopo@msunaawan.edu.ph' },
+  { label: 'Faculty Member', email: 'j.emperio@msunaawan.edu.ph' },
 ];
 
 export default function Login() {
